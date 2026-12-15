@@ -66,7 +66,7 @@
         jout (-> jedn :compile-out)
         jedn (update jedn :extras (fnil conj []) "--name" jout "-O3")
         jcmd (jank-command jedn "compile")]
-    (log (str "jank run-main for :bug-" which-bug))
+    (log (str "jank compile for :bug-" which-bug))
     (log "pseudo deps.edn with" jedn)
     (log "jank command:" jcmd)
     (b/process {:command-args jcmd})))
