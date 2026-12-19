@@ -75,3 +75,14 @@ instruction in the [src-bug5/README](src-bug5/readme.md)
 is bug: jank doesn't search the same path as clang
 fixed here: https://github.com/jank-lang/jank/issues/1204
 
+
+
+
+stuff
+
+```sh 
+# from workflow
+pacman -S unzip mingw-w64-clang-x86_64-ccache base-devel curl zip mingw-w64-clang-x86_64-git-lfs mingw-w64-clang-x86_64-cmake mingw-w64-clang-x86_64-libffi mingw-w64-clang-x86_64-doctest mingw-w64-clang-x86_64-libzip mingw-w64-clang-x86_64-gc mingw-w64-clang-x86_64-boost mingw-w64-clang-x86_64-go
+
+
+```

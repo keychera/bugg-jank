@@ -1,0 +1,6 @@
+(ns bug6
+  (:include "use_itoa.h"))
+
+(defn -main [& _]
+  (cpp/use_itoa)
+  (println "no error happened?"))

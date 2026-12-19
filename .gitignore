@@ -13,3 +13,5 @@ ship*
 wherejank.edn
 
 compile_flags.txt
+
+*.o
