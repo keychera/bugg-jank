@@ -75,8 +75,11 @@ instruction in the [src-bug5/README](src-bug5/readme.md)
 is bug: jank doesn't search the same path as clang
 fixed here: https://github.com/jank-lang/jank/issues/1204
 
+## bug 6
 
+weird stuff in Windows with [oldnames](https://learn.microsoft.com/en-us/cpp/c-runtime-library/backward-compatibility?view=msvc-180)
 
+instruction in the [src-bug6/README](src-bug6/readme.md)
 
 stuff
 

@@ -3,10 +3,13 @@
 I feel like there are multiple bug going on here. problem statement still vague.
 
 ```sh
-mkdir -p target/lib
+mkdir -p libstatic
 clang -c use_itoa.c -o use_itoa.o
-ar r target/lib/libuse_itoa.a use_itoa.o
-clang -shared use_itoa.o -o target/lib/use_itoa.dll
+ar r libstatic/libuse_itoa.a use_itoa.o
+
+# if shared, all cool
+mkdir -p libshared
+clang -shared use_itoa.o -o libshared/use_itoa.dll
 ```
 
 ```sh
@@ -26,16 +29,21 @@ jank --module-path . -I alt run-main bug6
 jank --module-path . -I alt compile bug6
 
 # FAIL
-jank --module-path . -I . -L target/lib -luse_itoa --name cljnbug6 run-main bug6
+jank --module-path . -I . -L libstatic -luse_itoa --name cljnbug6 run-main bug6
 # OK...!?
-jank --module-path . -I . -L target/lib -luse_itoa --name cljnbug6 compile bug6
+jank --module-path . -I . -L libstatic -luse_itoa --name cljnbug6 compile bug6
 # the second time/if cache exist = FAIL
-jank --module-path . -I . -L target/lib -luse_itoa --name cljnbug6 compile bug6
+jank --module-path . -I . -L libstatic -luse_itoa --name cljnbug6 compile bug6
 
 # OK
 clang++ -I . use_itoa.o bug6.cpp -o target/bug6cpp 
 # OK
-clang++ -I. -Ltarget/lib -luse_itoa bug6.cpp -o target/statbug6cpp 
+clang++ -I. -Llibstatic -luse_itoa bug6.cpp -o target/statbug6cpp 
 # OK
-clang++ -I. -Ltarget/lib -luse_itoa bug6.cpp -o target/dynbug6cpp
+clang++ -I. -Llibstatic -luse_itoa bug6.cpp -o target/dynbug6cpp
+```
+
+misc 
+```
+rm -rf target
 ```
